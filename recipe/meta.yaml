@@ -1,5 +1,5 @@
 {% set name = "libcusolver" %}
-{% set version = "12.4.1.2" %}
+{% set version = "12.4.2.4" %}
 {% set cuda_version = "13.5" %}
 {% set platform = "linux-x86_64" %}  # [linux64]
 {% set platform = "linux-ppc64le" %}  # [ppc64le]
@@ -13,10 +13,10 @@
 {% set target_name = "arm64" %}  # [win and arm64]
 {% set extension = "tar.xz" %}  # [not win]
 {% set extension = "zip" %}  # [win]
-{% set sha256 = "4076e52e50aa2e09b04ef464be65a7a16df64f29a6334fb34a9646e57fe406e4" %}  # [linux64]
-{% set sha256 = "8b84627b305ac7b0551ecaba91fecefd81c5191826c556d6234387f2f569e074" %}  # [aarch64]
-{% set sha256 = "86371f8667bdedbf00806f62e270c7297d3009dc0784fb030eca3e3e3fffe64e" %}  # [win64]
-{% set sha256 = "f973a0b1c5507068fac63d9c57667ed3dbb07c3d8ba25d7d7a403c799f9814dd" %}  # [win and arm64]
+{% set sha256 = "6d082851398f05b23c79f40eb43135e23e2bc324ccd9751d9880108294af7623" %}  # [linux64]
+{% set sha256 = "973e0a1bbfec60d8d9b3baacdb1ced037591dc308622242de04f201fd32486fd" %}  # [aarch64]
+{% set sha256 = "9c0b22ab5dc3ab37162267a637ceb27b9664840e297d7994c2d0365ebd2d1ae3" %}  # [win64]
+{% set sha256 = "c629e80c58556666d0fdaf2e5fbc762755353dd3a2c49387eb57508819328b23" %}  # [win and arm64]
 
 package:
   name: {{ name }}-split
@@ -58,12 +58,12 @@ outputs:
         - cuda-version {{ cuda_version }}
         - libcublas
         - libcusparse
-        - libnvjitlink
+        - libnvjitlink {{ cuda_version }}.*
       run:
         - {{ pin_compatible("cuda-version", max_pin="x.x") }}
-        - libcublas
-        - libcusparse
-        - libnvjitlink
+        - {{ pin_compatible("libcublas", max_pin="x.x") }}
+        - {{ pin_compatible("libcusparse", max_pin="x.x") }}
+        - {{ pin_compatible("libnvjitlink", max_pin="x") }}
       run_constrained:
         - arm-variant * {{ arm_variant_type }}  # [aarch64]
     test:
@@ -174,8 +174,8 @@ outputs:
         - libcusparse-static
       run:
         - {{ pin_compatible("cuda-version", max_pin="x.x") }}
-        - libcublas-static
-        - libcusparse-static
+        - {{ pin_compatible("libcublas-static", max_pin="x.x") }}
+        - {{ pin_compatible("libcusparse-static", max_pin="x.x") }}
       run_constrained:
         - arm-variant * {{ arm_variant_type }}  # [aarch64]
     test:
